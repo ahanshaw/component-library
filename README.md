@@ -1,0 +1,113 @@
+# Copy-and-paste component library
+
+Each component lives in one folder with its HTML, SCSS, JavaScript, preview,
+and browser test. Copy the runtime files you need into your project; tests and
+previews are development-only and are not loaded by the component.
+
+## Accordion
+
+The [accordion folder](./src/accordion/) contains everything related to this
+component. For a WordPress project, use `accordion.html`, `accordion.scss`, and
+`accordion.js`; `accordion.spec.js` is its browser test and `preview.html` is
+only for this library's local preview. The component has no runtime
+dependencies. Compile the SCSS with Sass before linking its generated CSS.
+
+### Preview in the browser
+
+Start the local dev server and open the URL it prints (usually
+`http://localhost:5173/`). The index lists component previews; select one to
+open its page. Preview pages live beside each component's source files, and
+changes update in the browser:
+
+```sh
+npm install
+npm run dev
+```
+
+When adding a component, create its `preview.html` beside its source and add a
+link to the component list in `index.html`.
+
+### Build CSS for another project
+
+Compile all component Sass files with:
+
+```sh
+npm run build:css
+```
+
+The stylesheet is generated at `dist/accordion/accordion.css`. Link it in your
+project:
+
+```html
+<link rel="stylesheet" href="./dist/accordion/accordion.css">
+
+<!-- Paste the markup from accordion.html here. -->
+<div class="accordion" data-accordion>
+  <button
+    class="accordion__trigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="shipping-panel"
+    data-accordion-trigger
+  >
+    <span>Shipping information</span>
+    <span class="accordion__icon" aria-hidden="true"></span>
+  </button>
+  <div class="accordion__panel" id="shipping-panel" data-accordion-panel hidden>
+    <p>Orders are usually delivered within three to five business days.</p>
+  </div>
+</div>
+
+<script type="module" src="./accordion.js"></script>
+```
+
+The script initializes accordions on page load. For dynamically inserted
+accordions, call `initAccordions(container)` once after adding the markup. When
+duplicating the HTML, give each panel a unique `id` and update its trigger's
+`aria-controls` to match.
+The trigger works with keyboard activation, and the component dispatches an
+`accordion-toggle` event with the current state in `event.detail.open`.
+
+## Navigation
+
+The [nav folder](./src/nav/) contains the navigation markup, styles, JavaScript,
+preview, and Playwright test. Copy `nav.html`, `nav.scss`, and `nav.js` into a
+WordPress project; keep `nav.spec.js` for development testing and `preview.html`
+for this library's preview.
+
+At 1024px and above, dropdowns open on mouse hover or when their button is
+activated with Enter or Space. They close when the pointer leaves the dropdown
+or focus moves outside its parent. Below 1024px, dropdowns open only on click or
+keyboard activation, and the menu is controlled by an accessible hamburger
+button. Keep navigation and submenu IDs unique, and make each `aria-controls`
+value match its target ID. The script initializes the page's single `[data-nav]`
+navigation when loaded as a module. The Sass `$nav-breakpoint` controls the CSS
+media queries and is exposed as `--nav-breakpoint` for the JavaScript.
+
+Compile its styles to `dist/nav/nav.css` with `npm run build:css`, and run its
+browser test with `npm run test:nav`. To point that test at a WordPress page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+NAV_TEST_PATH=/navigation-preview/ \
+npm run test:nav
+```
+
+## Tests
+
+Install dependencies and the Playwright browser once:
+```sh
+npm install
+npx playwright install chromium
+```
+
+Run browser tests for all components, or just one component:
+
+```sh
+npm test
+npm run test:accordion
+npm run test:nav
+```
+
+Tests use local previews by default. Set `COMPONENT_TEST_BASE_URL` and the
+component-specific `*_TEST_PATH` variable to run one against WordPress.

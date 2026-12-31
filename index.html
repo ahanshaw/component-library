@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Library</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem;
+        color: #111827;
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+      }
+
+      .component-list {
+        display: grid;
+        gap: 1rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .component-list a {
+        display: block;
+        padding: 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .component-list a:hover,
+      .component-list a:focus-visible {
+        border-color: #2563eb;
+      }
+
+      .component-list a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .component-list p {
+        margin: 0.5rem 0 0;
+        color: #4b5563;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Components</h1>
+      <p>Select a component to preview it.</p>
+      <nav aria-label="Component previews">
+        <ul class="component-list">
+          <li>
+            <a href="/src/accordion/preview.html">
+              <strong>Accordion</strong>
+              <p>Expandable content panel.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/src/nav/preview.html">
+              <strong>Navigation</strong>
+              <p>Responsive navigation with accessible dropdowns.</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

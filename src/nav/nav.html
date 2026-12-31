@@ -1,0 +1,49 @@
+<header class="site-header">
+	<a class="site-header__brand" href="#">Logo</a>
+	<nav class="site-nav" aria-label="Primary navigation" data-nav>
+		<button
+			class="site-nav__toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="primary-navigation"
+			data-nav-toggle>
+			<span class="site-nav__sr-only" data-nav-toggle-label>Open navigation</span>
+			<span class="site-nav__toggle-icon" aria-hidden="true">
+				<span></span>
+				<span></span>
+				<span></span>
+			</span>
+		</button>
+
+		<ul class="site-nav__list" id="primary-navigation" data-nav-menu>
+			<li>
+				<a class="site-nav__link" href="#">Home</a>
+			</li>
+			<li class="site-nav__item" data-nav-dropdown>
+				<button
+					class="site-nav__dropdown-trigger"
+					type="button"
+					aria-expanded="false"
+					aria-controls="services-submenu"
+					data-nav-dropdown-trigger>
+					<span>Dropdown</span>
+					<span class="site-nav__chevron" aria-hidden="true"></span>
+				</button>
+				<ul class="site-nav__submenu" id="services-submenu" data-nav-submenu hidden>
+					<li>
+						<a class="site-nav__link" href="#">Link</a>
+					</li>
+					<li>
+						<a class="site-nav__link" href="#">Link</a>
+					</li>
+					<li>
+						<a class="site-nav__link" href="#">Link</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a class="site-nav__link" href="#">Link</a>
+			</li>
+		</ul>
+	</nav>
+</header>
