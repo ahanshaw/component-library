@@ -64,6 +64,17 @@ test("overflowing tabs become an accordion and keep the active tab in its toggle
 	const tabButtons = tablist.locator('[role="tab"]');
 	const lastTabIndex = (await tabButtons.count()) - 1;
 
+	await tabs.evaluate((component) => {
+		component.style.width = "12rem";
+	});
+	await expect
+		.poll(() =>
+			tabs.evaluate((component) => {
+				const list = component.querySelector('[role="tablist"]');
+				return list.scrollWidth > component.clientWidth;
+			}),
+		)
+		.toBe(true);
 	await expect(toggle).toBeVisible();
 	await expect(toggle).toHaveAttribute("aria-expanded", "false");
 	await expect(tablist).toBeHidden();
@@ -92,6 +103,9 @@ test("overflowing tabs become an accordion and keep the active tab in its toggle
 		tabs.getByRole("tabpanel", { includeHidden: true }).nth(lastTabIndex),
 	).toBeVisible();
 
+	await tabs.evaluate((component) => {
+		component.style.removeProperty("width");
+	});
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await expect(toggle).toBeHidden();
 	await expect(tablist).toBeVisible();
