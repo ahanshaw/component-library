@@ -1,43 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accordion | Component Library</title>
-    <link rel="stylesheet" href="./accordion.scss">
-    <style>
-      body {
-        margin: 0;
-        padding: 2rem;
-        color: #111827;
-        font-family: system-ui, sans-serif;
-      }
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Accordion | Component Library</title>
+		<link rel="stylesheet" href="../../styles/preview.scss" />
+		<link rel="stylesheet" href="./accordion.scss" />
+		<script type="module">
+			import accordionMarkup from "./accordion.html?raw";
+			import { initAccordions } from "./accordion.js";
 
-      main {
-        max-width: 40rem;
-        margin: 0 auto;
-      }
-
-      .back-link {
-        display: inline-block;
-        margin-bottom: 1rem;
-        color: #1d4ed8;
-      }
-    </style>
-    <script type="module">
-      import accordionMarkup from './accordion.html?raw';
-      import { initAccordions } from './accordion.js';
-
-      const preview = document.querySelector('[data-component-preview]');
-      preview.innerHTML = accordionMarkup;
-      initAccordions(preview);
-    </script>
-  </head>
-  <body>
-    <main>
-      <a class="back-link" href="/">All components</a>
-      <h1>Accordion</h1>
-      <div data-component-preview></div>
-    </main>
-  </body>
+			const preview = document.querySelector("[data-component-preview]");
+			preview.innerHTML = accordionMarkup;
+			initAccordions(preview);
+		</script>
+	</head>
+	<body>
+		<main>
+			<section class="head">
+				<a class="preview-back-link" href="/">All components</a>
+				<h1>Accordion</h1>
+			</section>
+			<section data-component-preview></section>
+		</main>
+	</body>
 </html>

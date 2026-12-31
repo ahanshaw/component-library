@@ -1,43 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Navigation | Component Library</title>
-    <link rel="stylesheet" href="./nav.scss">
-    <style>
-      body {
-        margin: 0;
-        color: #111827;
-        font-family: system-ui, sans-serif;
-      }
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Navigation | Component Library</title>
+		<link rel="stylesheet" href="../../styles/preview.scss" />
+		<link rel="stylesheet" href="./nav.scss" />
+		<script type="module">
+			import navMarkup from "./nav.html?raw";
 
-      main {
-        max-width: 48rem;
-        margin: 0 auto;
-        padding: 2rem;
-      }
-
-      .back-link {
-        display: inline-block;
-        margin-bottom: 1rem;
-        color: #1d4ed8;
-      }
-    </style>
-    <script type="module">
-      import navMarkup from './nav.html?raw';
-
-      const preview = document.querySelector('[data-component-preview]');
-      preview.innerHTML = navMarkup;
-      await import('./nav.js');
-    </script>
-  </head>
-  <body>
-    <a class="back-link" href="/">All components</a>
-    <main>
-      <h1>Navigation</h1>
-      <p>Hover over the dropdown, or focus it and press Enter or Space.</p>
-      <section data-component-preview></section>
-    </main>
-  </body>
+			const preview = document.querySelector("[data-component-preview]");
+			preview.innerHTML = navMarkup;
+			await import("./nav.js");
+		</script>
+	</head>
+	<body>
+		<main>
+			<section class="head">
+				<a class="preview-back-link" href="/">All components</a>
+				<h1>Navigation</h1>
+				<p>Hover over the dropdown, or focus it and press Enter or Space.</p>
+			</section>
+			<section class="wide" data-component-preview></section>
+		</main>
+	</body>
 </html>

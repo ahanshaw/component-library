@@ -26,6 +26,8 @@ npm run dev
 
 When adding a component, create its `preview.html` beside its source and add a
 link to the component list in `index.html`.
+Shared index and preview-page styles live in [preview.scss](./styles/preview.scss);
+component styles remain in each component's own SCSS file.
 
 ### Build CSS for another project
 
