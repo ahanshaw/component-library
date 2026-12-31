@@ -1,0 +1,79 @@
+<div class="tabs" data-tabs>
+	<div class="tabs__navigation">
+		<button
+			class="tabs__toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="product-information-tablist"
+			aria-label="Choose tab. Current tab: Overview"
+			data-tabs-toggle
+			hidden>
+			<span data-tabs-current-tab>Overview</span>
+			<span class="tabs__icon" aria-hidden="true"></span>
+		</button>
+		<div
+			class="tabs__list"
+			id="product-information-tablist"
+			role="tablist"
+			aria-label="Product information"
+			aria-orientation="horizontal">
+			<button
+				class="tabs__tab"
+				id="overview-tab"
+				type="button"
+				role="tab"
+				aria-selected="true"
+				aria-controls="overview-panel"
+				tabindex="0">
+				Overview
+			</button>
+			<button
+				class="tabs__tab"
+				id="features-tab"
+				type="button"
+				role="tab"
+				aria-selected="false"
+				aria-controls="features-panel"
+				tabindex="-1">
+				Features
+			</button>
+			<button
+				class="tabs__tab"
+				id="specifications-tab"
+				type="button"
+				role="tab"
+				aria-selected="false"
+				aria-controls="specifications-panel"
+				tabindex="-1">
+				Specifications
+			</button>
+		</div>
+
+		<section
+			class="tabs__panel"
+			id="overview-panel"
+			role="tabpanel"
+			aria-labelledby="overview-tab"
+			tabindex="0">
+			<p>Get a quick introduction to the product and what it can do.</p>
+		</section>
+		<section
+			class="tabs__panel"
+			id="features-panel"
+			role="tabpanel"
+			aria-labelledby="features-tab"
+			tabindex="0"
+			hidden>
+			<p>Explore the tools and features included with the product.</p>
+		</section>
+		<section
+			class="tabs__panel"
+			id="specifications-panel"
+			role="tabpanel"
+			aria-labelledby="specifications-tab"
+			tabindex="0"
+			hidden>
+			<p>Review product dimensions, materials, and other specifications.</p>
+		</section>
+	</div>
+</div>
