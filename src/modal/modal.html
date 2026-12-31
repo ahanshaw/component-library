@@ -1,0 +1,33 @@
+<div class="modal" data-modal>
+	<button class="modal__trigger" type="button" aria-controls="example-modal" data-modal-open>
+		Open modal
+	</button>
+
+	<dialog
+		class="modal__dialog"
+		id="example-modal"
+		aria-labelledby="example-modal-title"
+		data-modal-dialog>
+		<div class="modal__content">
+			<header class="modal__header">
+				<h2 class="modal__title" id="example-modal-title">Modal title</h2>
+				<button
+					class="modal__close"
+					type="button"
+					aria-label="Close dialog"
+					data-modal-close>
+					<span aria-hidden="true">×</span>
+				</button>
+			</header>
+			<div class="modal__body">
+				<p>
+					This modal uses the native HTML dialog element. It supports keyboard focus
+					management and closes with Escape.
+				</p>
+			</div>
+			<footer class="modal__actions">
+				<button class="modal__button" type="button" data-modal-close>Close</button>
+			</footer>
+		</div>
+	</dialog>
+</div>

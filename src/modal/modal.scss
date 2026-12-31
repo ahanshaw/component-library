@@ -1,0 +1,101 @@
+.modal {
+	--modal-border: #d1d5db;
+	--modal-text: #1f2937;
+	--modal-accent: #1d4ed8;
+	--modal-focus: #2563eb;
+
+	color: var(--modal-text);
+	font: inherit;
+
+	&__trigger,
+	&__button {
+		padding: 0.625rem 1rem;
+		border: 1px solid var(--modal-accent);
+		border-radius: 0.25rem;
+		background: var(--modal-accent);
+		color: #fff;
+		cursor: pointer;
+		font: inherit;
+		font-weight: 600;
+
+		&:hover {
+			background: #1e40af;
+		}
+
+		&:focus-visible {
+			outline: 3px solid var(--modal-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	&__dialog {
+		box-sizing: border-box;
+		width: min(36rem, calc(100% - 2rem));
+		max-height: calc(100% - 2rem);
+		margin: auto;
+		padding: 0;
+		overflow: auto;
+		border: 1px solid var(--modal-border);
+		border-radius: 0.5rem;
+		background: #fff;
+		color: inherit;
+		box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 20%);
+
+		&::backdrop {
+			background: rgb(17 24 39 / 60%);
+		}
+	}
+
+	&__content {
+		padding: 1.5rem;
+	}
+
+	&__header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.5rem;
+		line-height: 1.25;
+	}
+
+	&__close {
+		display: grid;
+		width: 2.5rem;
+		height: 2.5rem;
+		flex: none;
+		place-items: center;
+		margin: -0.5rem -0.5rem 0 0;
+		border: 0;
+		border-radius: 0.25rem;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		font-size: 1.5rem;
+		line-height: 1;
+
+		&:hover {
+			background: #f3f4f6;
+		}
+
+		&:focus-visible {
+			outline: 3px solid var(--modal-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	&__body {
+		margin: 1rem 0 1.5rem;
+		line-height: 1.5;
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: flex-end;
+	}
+}
