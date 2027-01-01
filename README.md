@@ -209,6 +209,27 @@ TOOLTIP_TEST_PATH=/tooltip-preview/ \
 npm run test:tooltip
 ```
 
+## Table
+
+The [table folder](./src/table/) contains the responsive table markup, styles,
+JavaScript, preview, and Playwright test. Copy `table.html`, `table.scss`, and
+`table.js` into your project; compile the SCSS with Sass and include the
+JavaScript as a module.
+
+The table scrolls horizontally when it exceeds its container. Its named scroll
+region becomes keyboard-focusable only while it overflows, and updates when its
+size changes. Set the region's `aria-label` to describe the table. Call
+`initTables(container)` after adding tables dynamically.
+
+Compile its styles to `dist/table/table.css` with `npm run build:css`, and run
+its browser test with `npm run test:table`. To test an integrated page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+TABLE_TEST_PATH=/table-preview/ \
+npm run test:table
+```
+
 ## Tests
 
 Install dependencies and the Playwright browser once:
@@ -224,6 +245,7 @@ npm test
 npm run test:accordion
 npm run test:nav
 npm run test:tabs
+npm run test:table
 npm run test:dialog
 npm run test:tooltip
 npm run test:combobox

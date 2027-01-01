@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Table | Component Library</title>
+		<link rel="stylesheet" href="../../styles/preview.scss" />
+		<link rel="stylesheet" href="./table.scss" />
+		<script type="module">
+			import tableMarkup from "./table.html?raw";
+
+			const preview = document.querySelector("[data-component-preview]");
+			preview.innerHTML = tableMarkup;
+			await import("./table.js");
+		</script>
+	</head>
+	<body class="component-preview">
+		<main>
+			<a class="preview-back-link" href="/">All components</a>
+			<h1>Table</h1>
+			<section class="wide" data-component-preview></section>
+		</main>
+	</body>
+</html>
