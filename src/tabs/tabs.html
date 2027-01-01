@@ -19,41 +19,51 @@
 			aria-orientation="horizontal">
 			<button
 				class="tabs__tab"
-				id="overview-tab"
+				id="tab-one"
 				type="button"
 				role="tab"
 				aria-selected="true"
-				aria-controls="overview-panel"
+				aria-controls="tab-one-panel"
 				tabindex="0">
 				Tab One
 			</button>
 			<button
 				class="tabs__tab"
-				id="features-tab"
+				id="tab-two"
 				type="button"
 				role="tab"
 				aria-selected="false"
-				aria-controls="features-panel"
+				aria-controls="tab-two-panel"
 				tabindex="-1">
 				Tab Two
 			</button>
 			<button
 				class="tabs__tab"
-				id="specifications-tab"
+				id="tab-three"
 				type="button"
 				role="tab"
 				aria-selected="false"
-				aria-controls="specifications-panel"
+				aria-controls="tab-three-panel"
 				tabindex="-1">
 				Tab Three
+			</button>
+			<button
+				class="tabs__tab"
+				id="tab-four"
+				type="button"
+				role="tab"
+				aria-selected="false"
+				aria-controls="tab-four-panel"
+				tabindex="-1">
+				Tab Four
 			</button>
 		</div>
 
 		<section
 			class="tabs__panel"
-			id="overview-panel"
+			id="tab-one-panel"
 			role="tabpanel"
-			aria-labelledby="overview-tab"
+			aria-labelledby="tab-one"
 			tabindex="0">
 			<p>
 				Tab one Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -63,9 +73,9 @@
 		</section>
 		<section
 			class="tabs__panel"
-			id="features-panel"
+			id="tab-two-panel"
 			role="tabpanel"
-			aria-labelledby="features-tab"
+			aria-labelledby="tab-two"
 			tabindex="0"
 			hidden>
 			<p>
@@ -76,13 +86,26 @@
 		</section>
 		<section
 			class="tabs__panel"
-			id="specifications-panel"
+			id="tab-three-panel"
 			role="tabpanel"
-			aria-labelledby="specifications-tab"
+			aria-labelledby="tab-three"
 			tabindex="0"
 			hidden>
 			<p>
 				Tab three Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+				tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+				nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+			</p>
+		</section>
+		<section
+			class="tabs__panel"
+			id="tab-four-panel"
+			role="tabpanel"
+			aria-labelledby="tab-four"
+			tabindex="0"
+			hidden>
+			<p>
+				Tab four Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
 				tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
 				nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 			</p>
