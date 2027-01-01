@@ -9,11 +9,38 @@ export function initAlerts(root = document) {
 		}
 
 		const storageKey = `component-library:alert-dismissed:${alertKey}`;
-		alert.hidden = sessionStorage.getItem(storageKey) === "true";
+		let storageAvailable = true;
+		const handleStorageError = (error) => {
+			if (error?.name !== "SecurityError" && error?.name !== "QuotaExceededError") {
+				throw error;
+			}
+
+			storageAvailable = false;
+			console.warn(
+				`Alert dismissal persistence is unavailable for "${alertKey}".`,
+				error,
+			);
+		};
+
+		let dismissed = false;
+		try {
+			dismissed = window.sessionStorage.getItem(storageKey) === "true";
+		} catch (error) {
+			handleStorageError(error);
+		}
+
+		alert.hidden = dismissed;
 		alert.dataset.alertInitialized = "true";
 
 		dismissButton.addEventListener("click", () => {
-			sessionStorage.setItem(storageKey, "true");
+			if (storageAvailable) {
+				try {
+					window.sessionStorage.setItem(storageKey, "true");
+				} catch (error) {
+					handleStorageError(error);
+				}
+			}
+
 			alert.hidden = true;
 		});
 	});

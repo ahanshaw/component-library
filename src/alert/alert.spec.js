@@ -20,3 +20,44 @@ test("alert is announced as a status and stays dismissed for the session", async
 	await page.reload();
 	await expect(alert).toBeHidden();
 });
+
+test("alert remains dismissible when sessionStorage reads are blocked", async ({ page }) => {
+	const warnings = [];
+	page.on("console", (message) => {
+		if (message.type() === "warning") warnings.push(message.text());
+	});
+	await page.addInitScript(() => {
+		Object.defineProperty(window, "sessionStorage", {
+			configurable: true,
+			get() {
+				throw new DOMException("Storage access blocked", "SecurityError");
+			},
+		});
+	});
+
+	await page.goto(componentPath);
+	const alert = page.locator("[data-alert]").first();
+	await expect(alert).toBeVisible();
+	await alert.locator("[data-alert-dismiss]").click();
+	await expect(alert).toBeHidden();
+	await expect.poll(() => warnings.length).toBe(1);
+});
+
+test("alert hides when sessionStorage writes are blocked", async ({ page }) => {
+	const warnings = [];
+	page.on("console", (message) => {
+		if (message.type() === "warning") warnings.push(message.text());
+	});
+	await page.addInitScript(() => {
+		Storage.prototype.setItem = () => {
+			throw new DOMException("Storage write blocked", "SecurityError");
+		};
+	});
+
+	await page.goto(componentPath);
+	const alert = page.locator("[data-alert]").first();
+	await expect(alert).toBeVisible();
+	await alert.locator("[data-alert-dismiss]").click();
+	await expect(alert).toBeHidden();
+	await expect.poll(() => warnings.length).toBe(1);
+});

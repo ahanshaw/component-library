@@ -82,7 +82,9 @@ can be dismissed with its button. For dynamically inserted alerts that require
 immediate attention, consider whether `role="alert"` is more appropriate.
 Dismissal is remembered in `sessionStorage` for the current tab session. Give
 each banner a unique, stable `data-alert-key`. `initAlerts(container)`
-initializes banners added after the module has loaded.
+initializes banners added after the module has loaded. If the browser blocks
+storage, the alert still dismisses for the current page and a warning is logged;
+that dismissal cannot persist across reloads.
 
 Compile its styles to `dist/alert/alert.css` with `npm run build:css`, and run
 its browser test with `npm run test:alert`. To test an integrated page:
