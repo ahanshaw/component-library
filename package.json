@@ -12,7 +12,8 @@
     "test:tabs": "playwright test src/tabs/tabs.spec.js",
     "test:modal": "playwright test src/modal/modal.spec.js",
     "test:tooltip": "playwright test src/tooltip/tooltip.spec.js",
-    "test:combobox": "playwright test src/combobox/combobox.spec.js"
+    "test:combobox": "playwright test src/combobox/combobox.spec.js",
+    "test:alert": "playwright test src/alert/alert.spec.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

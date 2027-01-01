@@ -70,6 +70,29 @@ duplicating the HTML, give each panel a unique `id` and update its trigger's
 The trigger works with keyboard activation, and the component dispatches an
 `accordion-toggle` event with the current state in `event.detail.open`.
 
+## Alert
+
+The [alert folder](./src/alert/) contains the banner markup, styles, JavaScript,
+preview, and Playwright test. Copy `alert.html`, `alert.scss`, and `alert.js`
+into your project; compile the SCSS with Sass and include the JavaScript as a
+module.
+
+The banner uses `role="status"` for routine, non-interrupting announcements and
+can be dismissed with its button. For dynamically inserted alerts that require
+immediate attention, consider whether `role="alert"` is more appropriate.
+Dismissal is remembered in `sessionStorage` for the current tab session. Give
+each banner a unique, stable `data-alert-key`. `initAlerts(container)`
+initializes banners added after the module has loaded.
+
+Compile its styles to `dist/alert/alert.css` with `npm run build:css`, and run
+its browser test with `npm run test:alert`. To test an integrated page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+ALERT_TEST_PATH=/alert-preview/ \
+npm run test:alert
+```
+
 ## Combobox
 
 The [combobox folder](./src/combobox/) contains the select-only combobox markup,
@@ -204,6 +227,7 @@ npm run test:tabs
 npm run test:modal
 npm run test:tooltip
 npm run test:combobox
+npm run test:alert
 ```
 
 Tests use local previews by default. Set `COMPONENT_TEST_BASE_URL` and the
