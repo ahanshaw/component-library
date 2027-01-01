@@ -70,6 +70,7 @@ function initNav() {
 			const isOpen = trigger.getAttribute("aria-expanded") === "true";
 			const open = !mobileBreakpoint.matches && lastPointerType === "mouse" ? true : !isOpen;
 			lastPointerType = null;
+			if (open) closeDropdowns();
 			setDropdownOpen(dropdown, open);
 		});
 
@@ -100,6 +101,16 @@ function initNav() {
 	nav.addEventListener("focusout", (event) => {
 		if (mobileBreakpoint.matches && !nav.contains(event.relatedTarget)) {
 			setMenuOpen(false);
+		}
+	});
+
+	document.addEventListener("pointerdown", (event) => {
+		if (!nav.contains(event.target)) {
+			if (mobileBreakpoint.matches) {
+				setMenuOpen(false);
+			} else {
+				closeDropdowns();
+			}
 		}
 	});
 
