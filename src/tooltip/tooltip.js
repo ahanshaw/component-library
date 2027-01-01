@@ -58,6 +58,7 @@ export function initTooltips(root = document) {
 		tooltip.addEventListener("pointerenter", () => {
 			window.clearTimeout(hideTimeout);
 			hideTimeout = 0;
+			dismissed = false;
 			pointerOver = true;
 			updateVisibility();
 		});
@@ -81,6 +82,7 @@ export function initTooltips(root = document) {
 		tooltip.addEventListener("focusin", () => {
 			window.clearTimeout(hideTimeout);
 			hideTimeout = 0;
+			dismissed = false;
 			triggerFocused = true;
 			updateVisibility();
 		});

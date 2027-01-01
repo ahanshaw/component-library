@@ -24,6 +24,29 @@ test("tooltip appears on focus and can be dismissed with Escape", async ({ page 
 	await expect(content).toBeHidden();
 });
 
+test("tooltip reappears when the pointer quickly re-enters after Escape", async ({
+	page,
+}) => {
+	await page.goto(componentPath);
+
+	const tooltip = page.locator("[data-tooltip]").first();
+	const trigger = tooltip.locator("[data-tooltip-trigger]");
+	const content = tooltip.locator("[data-tooltip-content]");
+
+	await trigger.hover();
+	await trigger.focus();
+	await page.keyboard.press("Escape");
+	await expect(content).toBeHidden();
+
+	await trigger.evaluate((element) => element.blur());
+	await tooltip.evaluate((element) => {
+		element.dispatchEvent(new PointerEvent("pointerleave"));
+		element.dispatchEvent(new PointerEvent("pointerenter"));
+	});
+
+	await expect(content).toBeVisible();
+});
+
 test("tooltip remains visible while hovered and hides when the pointer leaves", async ({
 	page,
 }) => {
