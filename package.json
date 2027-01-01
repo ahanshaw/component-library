@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build:css": "sass --no-source-map src:dist",
+    "build": "vite build",
     "dev": "vite --host 127.0.0.1",
     "test": "playwright test",
     "test:accordion": "playwright test src/accordion/accordion.spec.js",
