@@ -14,6 +14,7 @@ const pages = [
 	"src/tabs/preview.html",
 	"src/table/preview.html",
 	"src/tooltip/preview.html",
+	"src/bannervideo/preview.html",
 ].map((page) => resolve(root, page));
 
 export default defineConfig({

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>bannervideo | Component Library</title>
+		<link rel="stylesheet" href="../../styles/preview.scss" />
+		<link rel="stylesheet" href="./bannervideo.scss" />
+		<script type="module">
+			import bannervideoMarkup from "./bannervideo.html?raw";
+			import bannerImage from "./media/otter-image.jpg?url";
+			import bannerVideo from "./media/otter-video.mp4?url";
+
+			const preview = document.querySelector("[data-component-preview]");
+			const template = document.createElement("template");
+			template.innerHTML = bannervideoMarkup;
+			template.content.querySelector(".banner-image").src = bannerImage;
+			template.content.querySelector("video[data-src]").dataset.src = bannerVideo;
+			preview.append(template.content);
+			await import("./bannervideo.js");
+		</script>
+	</head>
+	<body>
+		<main>
+			<section class="head">
+				<a class="preview-back-link" href="/">&larr; Back to all components</a>
+				<h1>Video Banner</h1>
+				<ul>
+					<li>
+						<a
+							href="https://github.com/ahanshaw/component-library/blob/main/src/bannervideo/README.md"
+							target="_blank"
+							rel="noopener noreferrer">
+							README
+						</a>
+					</li>
+					<li>
+						<a
+							href="https://github.com/ahanshaw/component-library/blob/main/src/bannervideo/bannervideo.html"
+							target="_blank"
+							rel="noopener noreferrer">
+							HTML
+						</a>
+					</li>
+					<li>
+						<a
+							href="https://github.com/ahanshaw/component-library/blob/main/src/bannervideo/bannervideo.scss"
+							target="_blank"
+							rel="noopener noreferrer">
+							SCSS
+						</a>
+					</li>
+					<li>
+						<a
+							href="https://github.com/ahanshaw/component-library/blob/main/src/bannervideo/bannervideo.js"
+							target="_blank"
+							rel="noopener noreferrer">
+							JS
+						</a>
+					</li>
+					<li>
+						<a
+							href="https://github.com/ahanshaw/component-library/blob/main/src/bannervideo/bannervideo.spec.js"
+							target="_blank"
+							rel="noopener noreferrer">
+							Test
+						</a>
+					</li>
+				</ul>
+			</section>
+			<section data-component-preview></section>
+		</main>
+	</body>
+</html>

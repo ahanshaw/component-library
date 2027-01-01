@@ -1,26 +1,27 @@
 {
-  "name": "component-library",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build:css": "sass --no-source-map src:dist",
-    "build": "vite build",
-    "dev": "vite --host 127.0.0.1",
-    "test": "playwright test",
-    "test:accordion": "playwright test src/accordion/accordion.spec.js",
-    "test:jumplinks": "playwright test src/jumplinks/jumplinks.spec.js",
-    "test:nav": "playwright test src/nav/nav.spec.js",
-    "test:tabs": "playwright test src/tabs/tabs.spec.js",
-    "test:table": "playwright test src/table/table.spec.js",
-    "test:dialog": "playwright test src/dialog/dialog.spec.js",
-    "test:tooltip": "playwright test src/tooltip/tooltip.spec.js",
-    "test:combobox": "playwright test src/combobox/combobox.spec.js",
-    "test:alert": "playwright test src/alert/alert.spec.js"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.66.1",
-    "sass": "^1.109.0",
-    "vite": "^8.4.6"
-  }
+	"name": "component-library",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build:css": "sass --no-source-map src:dist",
+		"build": "vite build",
+		"dev": "vite --host 127.0.0.1",
+		"test": "playwright test",
+		"test:accordion": "playwright test src/accordion/accordion.spec.js",
+		"test:jumplinks": "playwright test src/jumplinks/jumplinks.spec.js",
+		"test:nav": "playwright test src/nav/nav.spec.js",
+		"test:tabs": "playwright test src/tabs/tabs.spec.js",
+		"test:table": "playwright test src/table/table.spec.js",
+		"test:dialog": "playwright test src/dialog/dialog.spec.js",
+		"test:tooltip": "playwright test src/tooltip/tooltip.spec.js",
+		"test:combobox": "playwright test src/combobox/combobox.spec.js",
+		"test:alert": "playwright test src/alert/alert.spec.js",
+		"test:videobanner": "playwright test src/bannervideo/bannervideo.spec.js"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"sass": "^1.109.0",
+		"vite": "^8.4.6"
+	}
 }

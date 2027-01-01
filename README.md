@@ -8,6 +8,7 @@ files you need into your project; previews and tests are development-only.
 
 - [Accordion](./src/accordion/README.md)
 - [Alert](./src/alert/README.md)
+- [Banner Video](./src/bannervideo/README.md)
 - [Combobox](./src/combobox/README.md)
 - [Dialog](./src/dialog/README.md)
 - [Jump Links](./src/jumplinks/README.md)
