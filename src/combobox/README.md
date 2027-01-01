@@ -1,0 +1,24 @@
+# Combobox
+
+[Back to the component library](../../README.md)
+
+Copy `combobox.html`, `combobox.scss`, and `combobox.js` into your project.
+Compile the SCSS with Sass and include the JavaScript as a module.
+
+The select-only combobox supports Arrow keys, Home/End, Enter/Space, Escape,
+and typeahead. Selecting an option updates the hidden form input and dispatches
+a `combobox-change` event with `value` and `label` in `event.detail`.
+
+Keep the combobox, listbox, option, and label IDs unique. Ensure
+`aria-controls`, `aria-labelledby`, and `aria-activedescendant` reference the
+matching IDs. `initComboboxes(container)` initializes dynamically added
+components.
+
+Compile its styles to `dist/combobox/combobox.css` with `npm run build:css`, and
+run its browser test with `npm run test:combobox`. To test an integrated page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+COMBOBOX_TEST_PATH=/combobox-preview/ \
+npm run test:combobox
+```
