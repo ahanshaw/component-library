@@ -11,6 +11,8 @@ export function initAccordions(root = document) {
 			throw new Error("The accordion trigger aria-controls must match the panel id.");
 		}
 
+		accordion.dataset.accordionInitialized = "true";
+
 		const open = trigger.getAttribute("aria-expanded") === "true";
 		panel.hidden = !open;
 

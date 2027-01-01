@@ -19,6 +19,11 @@ test("accordion markup and browser interaction work", async ({ page }) => {
 	await expect(trigger).toHaveAttribute("aria-expanded", "false");
 	await expect(panel).toBeHidden();
 
+	await page.evaluate(async () => {
+		const { initAccordions } = await import("/src/accordion/accordion.js");
+		initAccordions(document);
+	});
+
 	await accordion.evaluate((element) => {
 		element.addEventListener(
 			"accordion-toggle",
