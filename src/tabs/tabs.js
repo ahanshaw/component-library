@@ -30,7 +30,11 @@ document.querySelectorAll("[data-tabs]").forEach((tabsComponent) => {
 		throw new Error("Each tabs component needs one initially selected tab.");
 	}
 
+	let currentIndex = selectedIndex;
+
 	const setActiveTab = (activeIndex, moveFocus = false) => {
+		currentIndex = activeIndex;
+
 		tabs.forEach((tab, index) => {
 			const active = index === activeIndex;
 			tab.setAttribute("aria-selected", String(active));
@@ -47,6 +51,7 @@ document.querySelectorAll("[data-tabs]").forEach((tabsComponent) => {
 
 	const updateLayout = () => {
 		const wasExpanded = tabsComponent.classList.contains("tabs--expanded");
+		const toggleWasFocused = document.activeElement === toggle;
 		tabsComponent.classList.remove("tabs--expanded");
 
 		const overflowing = tablist.scrollWidth > tabsComponent.clientWidth;
@@ -56,8 +61,8 @@ document.querySelectorAll("[data-tabs]").forEach((tabsComponent) => {
 
 		if (overflowing && wasExpanded) {
 			tabsComponent.classList.add("tabs--expanded");
-		} else if (!overflowing && document.activeElement === toggle) {
-			tabs[selectedIndex].focus();
+		} else if (!overflowing && toggleWasFocused) {
+			tabs[currentIndex].focus();
 		}
 
 		toggle.setAttribute("aria-expanded", String(overflowing && wasExpanded));

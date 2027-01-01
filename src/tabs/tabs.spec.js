@@ -110,4 +110,5 @@ test("overflowing tabs become an accordion and keep the active tab in its toggle
 	await expect(toggle).toBeHidden();
 	await expect(tablist).toBeVisible();
 	await expect(tabButtons.nth(lastTabIndex)).toHaveAttribute("aria-selected", "true");
+	await expect(tabButtons.nth(lastTabIndex)).toBeFocused();
 });
