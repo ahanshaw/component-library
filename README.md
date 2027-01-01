@@ -141,6 +141,27 @@ TABS_TEST_PATH=/tabs-preview/ \
 npm run test:tabs
 ```
 
+## Tooltip
+
+The [tooltip folder](./src/tooltip/) contains the tooltip markup, styles,
+JavaScript, preview, and Playwright test. Copy `tooltip.html`, `tooltip.scss`,
+and `tooltip.js` into your project; compile the SCSS with Sass and include the
+JavaScript as a module.
+
+The tooltip appears while its trigger is hovered or focused and can be
+dismissed with Escape. It adjusts its placement to stay within the viewport.
+Keep its ID unique and make the trigger's `aria-describedby` reference it.
+`initTooltips(container)` initializes tooltips added after the module has loaded.
+
+Compile its styles to `dist/tooltip/tooltip.css` with `npm run build:css`, and
+run its browser test with `npm run test:tooltip`. To test an integrated page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+TOOLTIP_TEST_PATH=/tooltip-preview/ \
+npm run test:tooltip
+```
+
 ## Tests
 
 Install dependencies and the Playwright browser once:
@@ -157,6 +178,7 @@ npm run test:accordion
 npm run test:nav
 npm run test:tabs
 npm run test:modal
+npm run test:tooltip
 ```
 
 Tests use local previews by default. Set `COMPONENT_TEST_BASE_URL` and the

@@ -10,7 +10,8 @@
     "test:accordion": "playwright test src/accordion/accordion.spec.js",
     "test:nav": "playwright test src/nav/nav.spec.js",
     "test:tabs": "playwright test src/tabs/tabs.spec.js",
-    "test:modal": "playwright test src/modal/modal.spec.js"
+    "test:modal": "playwright test src/modal/modal.spec.js",
+    "test:tooltip": "playwright test src/tooltip/tooltip.spec.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

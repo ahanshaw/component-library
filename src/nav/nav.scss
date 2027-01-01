@@ -90,18 +90,6 @@ $nav-breakpoint: 1023px !default;
 		}
 	}
 
-	&__sr-only {
-		position: absolute;
-		overflow: hidden;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		border: 0;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		clip-path: inset(50%);
-	}
-
 	&__list,
 	&__submenu {
 		margin: 0;
