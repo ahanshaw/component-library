@@ -26,8 +26,8 @@ npm install
 npm run dev
 ```
 
-Open the URL it prints (usually `http://localhost:5173/`) and select a
-component preview. When adding a component, add its preview link to
+Open `http://127.0.0.1:5173/` and select a component preview. When adding a
+component, add its preview link to
 `index.html` and its preview page to the inputs in `vite.config.js`.
 
 Shared index and preview-page styles live in

@@ -2,6 +2,9 @@
 
 [Back to the component library](../../README.md)
 
+To view the local preview, run `npm run dev` from the repository root and open
+`http://127.0.0.1:5173/src/jumplinks/preview.html`.
+
 Copy `jumplinks.html`, `jumplinks.scss`, and `jumplinks.js` into your project.
 Compile the SCSS with Sass and include the JavaScript as a module.
 
@@ -17,7 +20,8 @@ containing block tall enough to cover the page content.
 
 Compile its styles to `dist/jumplinks/jumplinks.css` with `npm run build:css`,
 and run its browser test with `npm run test:jumplinks`. To test an integrated
-page:
+page, replace the example host and path below with your app's URL. The
+port-8080 example is for a separate app, not this library's preview server:
 
 ```sh
 COMPONENT_TEST_BASE_URL=http://localhost:8080 \

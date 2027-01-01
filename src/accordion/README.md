@@ -2,6 +2,9 @@
 
 [Back to the component library](../../README.md)
 
+To view the local preview, run `npm run dev` from the repository root and open
+`http://127.0.0.1:5173/src/accordion/preview.html`.
+
 Copy `accordion.html`, `accordion.scss`, and `accordion.js` into your project.
 The component has no runtime dependencies; compile the SCSS with Sass before
 linking its generated CSS.
@@ -33,7 +36,9 @@ panel a unique `id` and set its trigger's `aria-controls` to match. The
 component supports nesting and dispatches an `accordion-toggle` event with the
 current state in `event.detail.open`.
 
-Run its browser test with `npm run test:accordion`. To test an integrated page:
+Run its browser test with `npm run test:accordion`. To test an integrated page,
+replace the example host and path below with your app's URL. The port-8080
+example is for a separate app, not this library's preview server:
 
 ```sh
 COMPONENT_TEST_BASE_URL=http://localhost:8080 \
