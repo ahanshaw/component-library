@@ -5,8 +5,9 @@
 Copy `tooltip.html`, `tooltip.scss`, and `tooltip.js` into your project.
 Compile the SCSS with Sass and include the JavaScript as a module.
 
-The tooltip appears while its trigger is hovered or focused and can be
-dismissed with Escape. It adjusts its placement to stay within the viewport.
+The tooltip appears while its trigger is hovered or focused; on touch devices,
+tap the trigger to toggle it and tap outside to dismiss it. It can also be
+dismissed with Escape and adjusts its placement to stay within the viewport.
 Keep its ID unique and make the trigger's `aria-describedby` reference it.
 `initTooltips(container)` initializes dynamically added tooltips.
 

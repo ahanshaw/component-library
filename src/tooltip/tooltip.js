@@ -14,6 +14,7 @@ export function initTooltips(root = document) {
 
 		let pointerOver = false;
 		let triggerFocused = false;
+		let touchOpen = false;
 		let dismissed = false;
 		let hideTimeout = 0;
 
@@ -51,9 +52,27 @@ export function initTooltips(root = document) {
 		};
 
 		const updateVisibility = () => {
-			content.hidden = dismissed || (!pointerOver && !triggerFocused);
+			content.hidden = dismissed || (!pointerOver && !triggerFocused && !touchOpen);
 			if (!content.hidden) updatePosition();
 		};
+
+		tooltip.addEventListener("pointerdown", (event) => {
+			if (event.pointerType !== "touch" || !trigger.contains(event.target)) return;
+
+			window.clearTimeout(hideTimeout);
+			hideTimeout = 0;
+			touchOpen = !touchOpen;
+			dismissed = !touchOpen;
+			updateVisibility();
+		});
+
+		document.addEventListener("pointerdown", (event) => {
+			if (event.pointerType !== "touch" || !touchOpen || tooltip.contains(event.target)) return;
+
+			touchOpen = false;
+			dismissed = true;
+			updateVisibility();
+		});
 
 		tooltip.addEventListener("pointerenter", () => {
 			window.clearTimeout(hideTimeout);

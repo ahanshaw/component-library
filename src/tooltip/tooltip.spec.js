@@ -66,6 +66,44 @@ test("tooltip remains visible while hovered and hides when the pointer leaves", 
 	await expect(content).toBeHidden();
 });
 
+test("touch activation toggles the tooltip and an outside touch dismisses it", async ({
+	page,
+}) => {
+	await page.goto(componentPath);
+
+	const tooltip = page.locator("[data-tooltip]").first();
+	const trigger = tooltip.locator("[data-tooltip-trigger]");
+	const content = tooltip.locator("[data-tooltip-content]");
+
+	await trigger.evaluate((element) => {
+		element.dispatchEvent(
+			new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" }),
+		);
+	});
+	await expect(content).toBeVisible();
+
+	await trigger.evaluate((element) => {
+		element.dispatchEvent(
+			new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" }),
+		);
+	});
+	await expect(content).toBeHidden();
+
+	await trigger.evaluate((element) => {
+		element.dispatchEvent(
+			new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" }),
+		);
+	});
+	await expect(content).toBeVisible();
+
+	await page.locator("body").evaluate((element) => {
+		element.dispatchEvent(
+			new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" }),
+		);
+	});
+	await expect(content).toBeHidden();
+});
+
 test("tooltip repositions to fit viewport edges", async ({ page }) => {
 	await page.goto(componentPath);
 
