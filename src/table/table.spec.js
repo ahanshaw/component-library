@@ -7,6 +7,8 @@ test("table scroll region is focusable only when it overflows", async ({ page })
 	await page.goto(componentPath);
 
 	const scrollRegion = page.locator("[data-table-scroll]");
+	await expect(scrollRegion).toHaveRole("region");
+	await expect(scrollRegion).toHaveAccessibleName("Table Title");
 	await scrollRegion.evaluate((element) => {
 		element.parentElement.style.maxWidth = "none";
 		element.parentElement.style.width = "800px";

@@ -244,8 +244,9 @@ JavaScript as a module.
 
 The table scrolls horizontally when it exceeds its container. Its named scroll
 region becomes keyboard-focusable only while it overflows, and updates when its
-size changes. Set the region's `aria-label` to describe the table. Call
-`initTables(container)` after adding tables dynamically.
+size changes. Set the region's `aria-labelledby` to the table caption's unique
+ID so the region and table share a descriptive name. Call `initTables(container)`
+after adding tables dynamically.
 
 Compile its styles to `dist/table/table.css` with `npm run build:css`, and run
 its browser test with `npm run test:table`. To test an integrated page:
