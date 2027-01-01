@@ -32,13 +32,16 @@ export function initComboboxes(root = document) {
 		let selectedIndex = options.indexOf(selectedOptions[0]);
 		let activeIndex = selectedIndex;
 		let typeahead = "";
-		let typeaheadTimeout;
+		let typeaheadTimeout = 0;
 
 		const closeList = () => {
 			list.hidden = true;
 			trigger.setAttribute("aria-expanded", "false");
 			trigger.removeAttribute("aria-activedescendant");
 			options.forEach((option) => option.removeAttribute("data-active"));
+			typeahead = "";
+			window.clearTimeout(typeaheadTimeout);
+			typeaheadTimeout = 0;
 		};
 
 		const setActiveOption = (index) => {
@@ -144,6 +147,7 @@ export function initComboboxes(root = document) {
 				window.clearTimeout(typeaheadTimeout);
 				typeaheadTimeout = window.setTimeout(() => {
 					typeahead = "";
+					typeaheadTimeout = 0;
 				}, 700);
 
 				if (matchIndex !== -1) {

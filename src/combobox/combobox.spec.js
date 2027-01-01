@@ -104,3 +104,25 @@ test("keyboard navigation moves through options and supports Escape and typeahea
 	await expect(list).toBeHidden();
 	await expect(trigger).toContainText(nextOptionLabel);
 });
+
+test("closing the list clears the typeahead query", async ({ page }) => {
+	await page.goto(componentPath);
+
+	const trigger = page.locator("[data-combobox-trigger]").first();
+	const list = page.locator("[data-combobox-list]").first();
+	const options = list.locator("[role='option']");
+	const appleId = await options.nth(0).getAttribute("id");
+	const bananaId = await options.nth(2).getAttribute("id");
+
+	await trigger.focus();
+	await page.keyboard.press("b");
+	await expect(trigger).toHaveAttribute("aria-activedescendant", bananaId);
+
+	await page.keyboard.press("Escape");
+	await expect(list).toBeHidden();
+
+	await page.keyboard.press("ArrowDown");
+	await expect(trigger).toHaveAttribute("aria-activedescendant", appleId);
+	await page.keyboard.press("l");
+	await expect(trigger).toHaveAttribute("aria-activedescendant", appleId);
+});
