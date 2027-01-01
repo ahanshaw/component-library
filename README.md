@@ -70,6 +70,30 @@ duplicating the HTML, give each panel a unique `id` and update its trigger's
 The trigger works with keyboard activation, and the component dispatches an
 `accordion-toggle` event with the current state in `event.detail.open`.
 
+## Combobox
+
+The [combobox folder](./src/combobox/) contains the select-only combobox markup,
+styles, JavaScript, preview, and Playwright test. Copy `combobox.html`,
+`combobox.scss`, and `combobox.js` into your project; compile the SCSS with Sass
+and include the JavaScript as a module.
+
+The button opens a listbox that supports arrow keys, Home/End, Enter/Space,
+Escape, and typeahead. Selecting an option updates the hidden form input and
+dispatches a `combobox-change` event with `value` and `label` in
+`event.detail`. Keep the combobox, listbox, option, and label IDs unique and
+make `aria-controls`, `aria-labelledby`, and `aria-activedescendant` reference
+the matching elements. `initComboboxes(container)` initializes dynamically
+added components.
+
+Compile its styles to `dist/combobox/combobox.css` with `npm run build:css`, and
+run its browser test with `npm run test:combobox`. To test an integrated page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+COMBOBOX_TEST_PATH=/combobox-preview/ \
+npm run test:combobox
+```
+
 ## Navigation
 
 The [nav folder](./src/nav/) contains the navigation markup, styles, JavaScript,
@@ -179,6 +203,7 @@ npm run test:nav
 npm run test:tabs
 npm run test:modal
 npm run test:tooltip
+npm run test:combobox
 ```
 
 Tests use local previews by default. Set `COMPONENT_TEST_BASE_URL` and the

@@ -1,0 +1,70 @@
+<div class="combobox" data-combobox>
+	<label class="combobox__label" id="fruit-label">Favorite fruit</label>
+	<button
+		class="combobox__trigger"
+		id="fruit-combobox"
+		type="button"
+		role="combobox"
+		aria-labelledby="fruit-label fruit-current-value"
+		aria-controls="fruit-listbox"
+		aria-haspopup="listbox"
+		aria-expanded="false"
+		data-combobox-trigger>
+		<span id="fruit-current-value" data-combobox-current-value>Apple</span>
+		<span class="combobox__icon" aria-hidden="true"></span>
+	</button>
+	<input type="hidden" name="fruit" value="apple" data-combobox-input />
+	<ul
+		class="combobox__list"
+		id="fruit-listbox"
+		role="listbox"
+		aria-labelledby="fruit-label"
+		data-combobox-list
+		hidden>
+		<li
+			class="combobox__option"
+			id="fruit-option-apple"
+			role="option"
+			aria-selected="true"
+			data-value="apple"
+			data-combobox-option>
+			Apple
+		</li>
+		<li
+			class="combobox__option"
+			id="fruit-option-apricot"
+			role="option"
+			aria-selected="false"
+			data-value="apricot"
+			data-combobox-option>
+			Apricot
+		</li>
+		<li
+			class="combobox__option"
+			id="fruit-option-banana"
+			role="option"
+			aria-selected="false"
+			data-value="banana"
+			data-combobox-option>
+			Banana
+		</li>
+		<li
+			class="combobox__option"
+			id="fruit-option-blueberry"
+			role="option"
+			aria-selected="false"
+			data-value="blueberry"
+			data-combobox-option>
+			Blueberry
+		</li>
+		<li
+			class="combobox__option"
+			id="fruit-option-orange"
+			role="option"
+			aria-selected="false"
+			data-value="orange"
+			data-combobox-option>
+			Orange
+		</li>
+	</ul>
+</div>
