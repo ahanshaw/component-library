@@ -63,6 +63,27 @@ export function initJumpLinks(root = document) {
 			}
 		});
 
+		component.addEventListener("focusout", (event) => {
+			if (
+				component.classList.contains("jumplinks--accordion") &&
+				component.classList.contains("jumplinks--expanded") &&
+				!component.contains(event.relatedTarget)
+			) {
+				setExpanded(false);
+			}
+		});
+
+		document.addEventListener("pointerdown", (event) => {
+			if (
+				component.classList.contains("jumplinks--accordion") &&
+				component.classList.contains("jumplinks--expanded") &&
+				!component.contains(event.target)
+			) {
+				if (linkList.contains(document.activeElement)) toggle.focus();
+				setExpanded(false);
+			}
+		});
+
 		links.forEach((link) => {
 			link.addEventListener("click", () => {
 				if (!component.classList.contains("jumplinks--accordion")) return;

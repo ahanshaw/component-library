@@ -178,6 +178,7 @@ native in-page navigation and moving focus to the destination. Set each target's
 ID to match its link fragment. `initJumpLinks(container)` initializes
 dynamically added components. The links stick to the top of the viewport while
 scrolling; keep their containing block tall enough to cover the page content.
+The accordion closes when focus or a pointer moves outside it.
 
 Compile its styles to `dist/jumplinks/jumplinks.css` with `npm run build:css`,
 and run its browser test with `npm run test:jumplinks`. To test an integrated

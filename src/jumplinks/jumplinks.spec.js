@@ -66,3 +66,42 @@ test("jump links stick to the top while the page scrolls", async ({ page }) => {
 		)
 		.toBe(0);
 });
+
+test("expanded jump links close on outside pointer or focus", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto(componentPath);
+
+	const component = page.locator("[data-jumplinks]");
+	const toggle = component.locator("[data-jumplinks-toggle]");
+	const linkList = component.locator("[data-jumplinks-list]");
+	const links = linkList.getByRole("link");
+
+	await component.evaluate((element) => {
+		element.style.width = "12rem";
+	});
+	await expect(toggle).toBeVisible();
+
+	await toggle.click();
+	await expect(linkList).toBeVisible();
+	await page.locator("h1").dispatchEvent("pointerdown", {
+		bubbles: true,
+		pointerType: "touch",
+	});
+	await expect(toggle).toHaveAttribute("aria-expanded", "false");
+	await expect(linkList).toBeHidden();
+
+	await toggle.click();
+	await links.last().focus();
+	await page.locator("h1").dispatchEvent("pointerdown", {
+		bubbles: true,
+		pointerType: "touch",
+	});
+	await expect(toggle).toHaveAttribute("aria-expanded", "false");
+	await expect(toggle).toBeFocused();
+
+	await toggle.click();
+	await links.last().focus();
+	await page.locator(".preview-back-link").focus();
+	await expect(toggle).toHaveAttribute("aria-expanded", "false");
+	await expect(linkList).toBeHidden();
+});
