@@ -10,7 +10,7 @@
     "test:accordion": "playwright test src/accordion/accordion.spec.js",
     "test:nav": "playwright test src/nav/nav.spec.js",
     "test:tabs": "playwright test src/tabs/tabs.spec.js",
-    "test:modal": "playwright test src/modal/modal.spec.js",
+    "test:dialog": "playwright test src/dialog/dialog.spec.js",
     "test:tooltip": "playwright test src/tooltip/tooltip.spec.js",
     "test:combobox": "playwright test src/combobox/combobox.spec.js",
     "test:alert": "playwright test src/alert/alert.spec.js"

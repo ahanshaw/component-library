@@ -3,22 +3,22 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Modal | Component Library</title>
+		<title>Dialog | Component Library</title>
 		<link rel="stylesheet" href="../../styles/preview.scss" />
-		<link rel="stylesheet" href="./modal.scss" />
+		<link rel="stylesheet" href="./dialog.scss" />
 		<script type="module">
-			import modalMarkup from "./modal.html?raw";
+			import dialogMarkup from "./dialog.html?raw";
 
 			const preview = document.querySelector("[data-component-preview]");
-			preview.innerHTML = modalMarkup;
-			await import("./modal.js");
+			preview.innerHTML = dialogMarkup;
+			await import("./dialog.js");
 		</script>
 	</head>
 	<body>
 		<main>
 			<section class="head">
 				<a class="preview-back-link" href="/">All components</a>
-				<h1>Modal</h1>
+				<h1>Dialog</h1>
 			</section>
 			<section data-component-preview></section>
 		</main>

@@ -142,25 +142,25 @@ NAV_TEST_PATH=/navigation-preview/ \
 npm run test:nav
 ```
 
-## Modal
+## Dialog
 
-The [modal folder](./src/modal/) contains the modal markup, styles, JavaScript,
-preview, and Playwright test. Copy `modal.html`, `modal.scss`, and `modal.js`
-into your project; compile the SCSS with Sass and include the JavaScript as a
-module. It uses the native HTML `<dialog>` element for modal behavior, focus
-handling, and Escape-key handling. The close buttons and backdrop also close
-the dialog.
+The [dialog folder](./src/dialog/) contains the dialog markup, styles,
+JavaScript, preview, and Playwright test. Copy `dialog.html`, `dialog.scss`,
+and `dialog.js` into your project; compile the SCSS with Sass and include the
+JavaScript as a module. It uses the native HTML `<dialog>` element for modal
+behavior, focus handling, and Escape-key handling. The close buttons and
+backdrop also close the dialog.
 
-Keep the dialog ID unique and make the opener's `aria-controls` match it.
-`initModals(container)` initializes modals added after the module has loaded.
+Keep the dialog ID unique and make its opener's `aria-controls` match it.
+`initDialogs(container)` initializes dialogs added after the module has loaded.
 
-Compile its styles to `dist/modal/modal.css` with `npm run build:css`, and run
-its browser test with `npm run test:modal`. To test an integrated page:
+Compile its styles to `dist/dialog/dialog.css` with `npm run build:css`, and run
+its browser test with `npm run test:dialog`. To test an integrated page:
 
 ```sh
 COMPONENT_TEST_BASE_URL=http://localhost:8080 \
-MODAL_TEST_PATH=/modal-preview/ \
-npm run test:modal
+DIALOG_TEST_PATH=/dialog-preview/ \
+npm run test:dialog
 ```
 
 ## Tabs
@@ -224,7 +224,7 @@ npm test
 npm run test:accordion
 npm run test:nav
 npm run test:tabs
-npm run test:modal
+npm run test:dialog
 npm run test:tooltip
 npm run test:combobox
 npm run test:alert

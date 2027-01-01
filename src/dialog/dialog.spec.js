@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-const componentPath = process.env.MODAL_TEST_PATH ?? "/src/modal/preview.html";
+const componentPath = process.env.DIALOG_TEST_PATH ?? "/src/dialog/preview.html";
 
-test("modal opens, closes, and restores focus to its opener", async ({ page }) => {
+test("dialog opens, closes, and restores focus to its opener", async ({ page }) => {
 	await page.goto(componentPath);
 
-	const modal = page.locator("[data-modal]").first();
-	const trigger = modal.locator("[data-modal-open]");
-	const dialog = modal.locator("[data-modal-dialog]");
+	const dialogComponent = page.locator("[data-dialog]").first();
+	const trigger = dialogComponent.locator("[data-dialog-open]");
+	const dialog = dialogComponent.locator("[data-dialog-element]");
 
 	const dialogId = await dialog.getAttribute("id");
 	expect(dialogId).toBeTruthy();
@@ -19,17 +19,17 @@ test("modal opens, closes, and restores focus to its opener", async ({ page }) =
 	await expect(dialog).toBeVisible();
 	await expect(dialog).toHaveJSProperty("open", true);
 
-	await dialog.locator("[data-modal-close]").first().click();
+	await dialog.locator("[data-dialog-close]").first().click();
 	await expect(dialog).toBeHidden();
 	await expect(trigger).toBeFocused();
 });
 
-test("modal closes with Escape and when its backdrop is clicked", async ({ page }) => {
+test("dialog closes with Escape and when its backdrop is clicked", async ({ page }) => {
 	await page.goto(componentPath);
 
-	const modal = page.locator("[data-modal]").first();
-	const trigger = modal.locator("[data-modal-open]");
-	const dialog = modal.locator("[data-modal-dialog]");
+	const dialogComponent = page.locator("[data-dialog]").first();
+	const trigger = dialogComponent.locator("[data-dialog-open]");
+	const dialog = dialogComponent.locator("[data-dialog-element]");
 
 	await trigger.click();
 	await page.keyboard.press("Escape");
@@ -42,40 +42,40 @@ test("modal closes with Escape and when its backdrop is clicked", async ({ page 
 	await expect(trigger).toBeFocused();
 });
 
-test("modal initialization finds external openers without using IDs as selectors", async ({
+test("dialog initialization finds external openers without using IDs as selectors", async ({
 	page,
 }) => {
 	await page.goto(componentPath);
 
 	const opened = await page.evaluate(async () => {
 		const partialContainer = document.createElement("div");
-		const modal = document.createElement("div");
-		modal.dataset.modal = "";
+		const dialogComponent = document.createElement("div");
+		dialogComponent.dataset.dialog = "";
 		const trigger = document.createElement("button");
 		trigger.type = "button";
-		trigger.dataset.modalOpen = "";
+		trigger.dataset.dialogOpen = "";
 
 		const dialog = document.createElement("dialog");
-		dialog.dataset.modalDialog = "";
-		dialog.id = 'example"modal';
+		dialog.dataset.dialogElement = "";
+		dialog.id = 'example"dialog';
 		trigger.setAttribute("aria-controls", dialog.id);
 
 		const title = document.createElement("h2");
-		title.id = "example-modal-title";
-		title.textContent = "Example modal";
+		title.id = "example-dialog-title";
+		title.textContent = "Example dialog";
 		dialog.setAttribute("aria-labelledby", title.id);
 
 		const closeButton = document.createElement("button");
 		closeButton.type = "button";
-		closeButton.dataset.modalClose = "";
+		closeButton.dataset.dialogClose = "";
 
 		dialog.append(title, closeButton);
-		modal.append(dialog);
-		partialContainer.append(modal);
+		dialogComponent.append(dialog);
+		partialContainer.append(dialogComponent);
 		document.body.append(trigger, partialContainer);
 
-		const { initModals } = await import("/src/modal/modal.js");
-		initModals(partialContainer);
+		const { initDialogs } = await import("/src/dialog/dialog.js");
+		initDialogs(partialContainer);
 		trigger.click();
 
 		return dialog.open;

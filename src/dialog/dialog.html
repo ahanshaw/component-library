@@ -1,0 +1,33 @@
+<div class="dialog" data-dialog>
+	<button class="dialog__trigger" type="button" aria-controls="example-dialog" data-dialog-open>
+		Open dialog
+	</button>
+
+	<dialog
+		class="dialog__element"
+		id="example-dialog"
+		aria-labelledby="example-dialog-title"
+		data-dialog-element>
+		<div class="dialog__content">
+			<header class="dialog__header">
+				<h2 class="dialog__title" id="example-dialog-title">Dialog title</h2>
+				<button
+					class="dialog__close"
+					type="button"
+					aria-label="Close dialog"
+					data-dialog-close>
+					<span aria-hidden="true">×</span>
+				</button>
+			</header>
+			<div class="dialog__body">
+				<p>
+					This dialog uses the native HTML dialog element. It supports keyboard focus
+					management and closes with Escape.
+				</p>
+			</div>
+			<footer class="dialog__actions">
+				<button class="dialog__button" type="button" data-dialog-close>Close</button>
+			</footer>
+		</div>
+	</dialog>
+</div>

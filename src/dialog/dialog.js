@@ -1,24 +1,24 @@
-export function initModals(root = document) {
+export function initDialogs(root = document) {
 	const triggerRoot = root.ownerDocument ?? root;
 
-	root.querySelectorAll("[data-modal]").forEach((modal) => {
-		if (modal.dataset.modalInitialized) return;
+	root.querySelectorAll("[data-dialog]").forEach((dialogComponent) => {
+		if (dialogComponent.dataset.dialogInitialized) return;
 
-		const dialog = modal.querySelector("[data-modal-dialog]");
-		const closeButtons = dialog?.querySelectorAll("[data-modal-close]");
+		const dialog = dialogComponent.querySelector("[data-dialog-element]");
+		const closeButtons = dialog?.querySelectorAll("[data-dialog-close]");
 		const triggers = dialog?.id
-			? Array.from(triggerRoot.querySelectorAll("[data-modal-open]")).filter(
+			? Array.from(triggerRoot.querySelectorAll("[data-dialog-open]")).filter(
 					(trigger) => trigger.getAttribute("aria-controls") === dialog.id,
 				)
 			: [];
 
 		if (!dialog || !dialog.id || !triggers.length || !closeButtons?.length) {
 			throw new Error(
-				"Each modal needs a dialog with an id, matching opener(s), and a close button.",
+				"Each dialog needs an id, matching opener(s), and a close button.",
 			);
 		}
 
-		modal.dataset.modalInitialized = "true";
+		dialogComponent.dataset.dialogInitialized = "true";
 
 		triggers.forEach((trigger) => {
 			trigger.addEventListener("click", () => {
@@ -40,4 +40,4 @@ export function initModals(root = document) {
 	});
 }
 
-initModals();
+initDialogs();

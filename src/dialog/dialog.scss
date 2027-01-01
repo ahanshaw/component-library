@@ -1,18 +1,18 @@
-.modal {
-	--modal-border: #d1d5db;
-	--modal-text: #1f2937;
-	--modal-accent: #1d4ed8;
-	--modal-focus: #2563eb;
+.dialog {
+	--dialog-border: #d1d5db;
+	--dialog-text: #1f2937;
+	--dialog-accent: #1d4ed8;
+	--dialog-focus: #2563eb;
 
-	color: var(--modal-text);
+	color: var(--dialog-text);
 	font: inherit;
 
 	&__trigger,
 	&__button {
 		padding: 0.625rem 1rem;
-		border: 1px solid var(--modal-accent);
+		border: 1px solid var(--dialog-accent);
 		border-radius: 0.25rem;
-		background: var(--modal-accent);
+		background: var(--dialog-accent);
 		color: #fff;
 		cursor: pointer;
 		font: inherit;
@@ -23,19 +23,19 @@
 		}
 
 		&:focus-visible {
-			outline: 3px solid var(--modal-focus);
+			outline: 3px solid var(--dialog-focus);
 			outline-offset: 2px;
 		}
 	}
 
-	&__dialog {
+	&__element {
 		box-sizing: border-box;
 		width: min(36rem, calc(100% - 2rem));
 		max-height: calc(100% - 2rem);
 		margin: auto;
 		padding: 0;
 		overflow: auto;
-		border: 1px solid var(--modal-border);
+		border: 1px solid var(--dialog-border);
 		border-radius: 0.5rem;
 		background: #fff;
 		color: inherit;
@@ -84,7 +84,7 @@
 		}
 
 		&:focus-visible {
-			outline: 3px solid var(--modal-focus);
+			outline: 3px solid var(--dialog-focus);
 			outline-offset: 2px;
 		}
 	}
