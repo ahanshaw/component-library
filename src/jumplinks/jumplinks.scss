@@ -1,0 +1,122 @@
+.jumplinks {
+	--jumplinks-background: #fff;
+	--jumplinks-border: #d1d5db;
+	--jumplinks-text: #1f2937;
+	--jumplinks-active: #1d4ed8;
+	--jumplinks-focus: #2563eb;
+
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	color: var(--jumplinks-text);
+	font: inherit;
+	background-color: var(--jumplinks-background);
+
+	&__navigation {
+		position: relative;
+	}
+
+	&__list {
+		display: flex;
+		justify-content: center;
+		flex-wrap: nowrap;
+		width: max-content;
+		min-width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		flex: 0 0 auto;
+	}
+
+	&__link {
+		display: block;
+		padding: 0.75rem 1rem;
+		border-bottom: 3px solid transparent;
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			background: #f3f4f6;
+			color: var(--jumplinks-active);
+		}
+
+		&:focus-visible {
+			outline: 3px solid var(--jumplinks-focus);
+			outline-offset: -3px;
+		}
+	}
+
+	&__toggle {
+		display: none;
+		width: 100%;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.625rem 1rem;
+		border: 1px solid var(--jumplinks-border);
+		background: #fff;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		text-align: left;
+
+		&:focus-visible {
+			outline: 3px solid var(--jumplinks-focus);
+			outline-offset: 2px;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__icon {
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-left: 1rem;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: rotate(45deg);
+	}
+
+	&--accordion {
+		.jumplinks__toggle {
+			display: flex;
+		}
+
+		&:not(.jumplinks--expanded) .jumplinks__list {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			visibility: hidden;
+			z-index: 1;
+		}
+	}
+
+	&--accordion.jumplinks--expanded {
+		.jumplinks__list {
+			position: static;
+			flex-direction: column;
+			width: 100%;
+			min-width: 0;
+			border: 1px solid var(--jumplinks-border);
+			background: #fff;
+			visibility: visible;
+		}
+
+		.jumplinks__link {
+			border-bottom: 1px solid var(--jumplinks-border);
+		}
+
+		.jumplinks__item:last-child .jumplinks__link {
+			border-bottom: 0;
+		}
+
+		.jumplinks__icon {
+			transform: rotate(225deg);
+		}
+	}
+}

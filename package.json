@@ -8,6 +8,7 @@
     "dev": "vite --host 127.0.0.1",
     "test": "playwright test",
     "test:accordion": "playwright test src/accordion/accordion.spec.js",
+    "test:jumplinks": "playwright test src/jumplinks/jumplinks.spec.js",
     "test:nav": "playwright test src/nav/nav.spec.js",
     "test:tabs": "playwright test src/tabs/tabs.spec.js",
     "test:table": "playwright test src/table/table.spec.js",

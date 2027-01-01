@@ -4,6 +4,19 @@
 	box-sizing: border-box;
 }
 
+html {
+	scroll-behavior: smooth;
+
+	@media (prefers-reduced-motion: reduce) {
+		scroll-behavior: auto;
+	}
+}
+
+:target,
+[id] {
+	scroll-margin-top: 4rem;
+}
+
 body {
 	margin: 0;
 	color: #111827;

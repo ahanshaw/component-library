@@ -163,6 +163,32 @@ DIALOG_TEST_PATH=/dialog-preview/ \
 npm run test:dialog
 ```
 
+## Jump Links
+
+The [jump links folder](./src/jumplinks/) contains the in-page navigation
+markup, styles, JavaScript, preview, and Playwright test. Copy
+`jumplinks.html`, `jumplinks.scss`, and `jumplinks.js` into your project;
+compile the SCSS with Sass and include the JavaScript as a module.
+
+Update each link's fragment to match a unique section ID on your page, and give
+the navigation an appropriate accessible label. When the links no longer fit
+their container, they collapse behind a button. The button supports keyboard
+activation; Escape closes the list, and choosing a link closes it while keeping
+native in-page navigation and moving focus to the destination. Set each target's
+ID to match its link fragment. `initJumpLinks(container)` initializes
+dynamically added components. The links stick to the top of the viewport while
+scrolling; keep their containing block tall enough to cover the page content.
+
+Compile its styles to `dist/jumplinks/jumplinks.css` with `npm run build:css`,
+and run its browser test with `npm run test:jumplinks`. To test an integrated
+page:
+
+```sh
+COMPONENT_TEST_BASE_URL=http://localhost:8080 \
+JUMPLINKS_TEST_PATH=/jump-links-preview/ \
+npm run test:jumplinks
+```
+
 ## Tabs
 
 The [tabs folder](./src/tabs/) contains the tabs markup, styles, JavaScript,
@@ -243,6 +269,7 @@ Run browser tests for all components, or just one component:
 ```sh
 npm test
 npm run test:accordion
+npm run test:jumplinks
 npm run test:nav
 npm run test:tabs
 npm run test:table
