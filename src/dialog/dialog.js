@@ -13,9 +13,7 @@ export function initDialogs(root = document) {
 			: [];
 
 		if (!dialog || !dialog.id || !triggers.length || !closeButtons?.length) {
-			throw new Error(
-				"Each dialog needs an id, matching opener(s), and a close button.",
-			);
+			throw new Error("Each dialog needs an id, matching opener(s), and a close button.");
 		}
 
 		dialogComponent.dataset.dialogInitialized = "true";

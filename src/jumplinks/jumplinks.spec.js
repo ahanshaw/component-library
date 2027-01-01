@@ -1,11 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-const componentPath =
-	process.env.JUMPLINKS_TEST_PATH ?? "/src/jumplinks/preview.html";
+const componentPath = process.env.JUMPLINKS_TEST_PATH ?? "/src/jumplinks/preview.html";
 
-test("overflowing jump links collapse, navigate, and respond to keyboard", async ({
-	page,
-}) => {
+test("overflowing jump links collapse, navigate, and respond to keyboard", async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto(componentPath);
 
@@ -59,17 +56,13 @@ test("jump links stick to the top while the page scrolls", async ({ page }) => {
 	await page.goto(componentPath);
 
 	const component = page.locator("[data-jumplinks]");
-	const initialTop = await component.evaluate(
-		(element) => element.getBoundingClientRect().top,
-	);
+	const initialTop = await component.evaluate((element) => element.getBoundingClientRect().top);
 	expect(initialTop).toBeGreaterThan(0);
 
 	await page.evaluate(() => window.scrollTo(0, 500));
 	await expect
 		.poll(() =>
-			component.evaluate((element) =>
-				Math.round(element.getBoundingClientRect().top),
-			),
+			component.evaluate((element) => Math.round(element.getBoundingClientRect().top)),
 		)
 		.toBe(0);
 });

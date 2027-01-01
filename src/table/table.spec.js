@@ -18,9 +18,7 @@ test("table scroll region is focusable only when it overflows", async ({ page })
 	});
 
 	await expect
-		.poll(() =>
-			scrollRegion.evaluate((element) => element.scrollWidth > element.clientWidth),
-		)
+		.poll(() => scrollRegion.evaluate((element) => element.scrollWidth > element.clientWidth))
 		.toBe(true);
 	await expect(scrollRegion).toHaveAttribute("tabindex", "0");
 

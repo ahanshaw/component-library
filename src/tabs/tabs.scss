@@ -1,11 +1,6 @@
 .tabs {
-	--tabs-border: #d1d5db;
-	--tabs-text: #1f2937;
-	--tabs-active: #1d4ed8;
-	--tabs-focus: #2563eb;
-
-	color: var(--tabs-text);
 	font: inherit;
+	color: var(--color-black);
 
 	&__navigation {
 		position: relative;
@@ -16,53 +11,53 @@
 		flex-wrap: nowrap;
 		width: max-content;
 		min-width: 100%;
-		border-bottom: 1px solid var(--tabs-border);
+		border-bottom: 1px solid var(--color-gray);
 	}
 
 	&__tab {
 		flex: 0 0 auto;
 		min-height: 2.75rem;
+		font: inherit;
+		color: inherit;
 		margin-bottom: -1px;
 		padding: 0.625rem 1rem;
+		background-color: transparent;
 		border: 0;
 		border-bottom: 3px solid transparent;
-		background: transparent;
-		color: inherit;
 		cursor: pointer;
-		font: inherit;
 
 		&[aria-selected="true"] {
-			border-bottom-color: var(--tabs-active);
-			color: var(--tabs-active);
 			font-weight: 600;
+			color: var(--color-link);
+			border-bottom-color: var(--color-link);
 		}
 
 		&:hover {
-			background: #f3f4f6;
+			background: var(--color-gray);
 		}
 
 		&:focus-visible {
-			outline: 3px solid var(--tabs-focus);
+			outline: 3px solid var(--color-focus);
 			outline-offset: -3px;
 		}
 	}
 
 	&__toggle {
 		display: none;
+		justify-content: space-between;
+		align-items: center;
 		width: 100%;
 		min-height: 2.75rem;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0.625rem 1rem;
-		border: 1px solid var(--tabs-border);
-		background: #fff;
-		color: inherit;
-		cursor: pointer;
 		font: inherit;
 		text-align: left;
+		color: inherit;
+		background-color: var(--color-white);
+		padding: 0.625rem 1rem;
+		border: 1px solid var(--color-gray);
+		cursor: pointer;
 
 		&:focus-visible {
-			outline: 3px solid var(--tabs-focus);
+			outline: 3px solid var(--color-focus);
 			outline-offset: 2px;
 		}
 
@@ -81,17 +76,17 @@
 	}
 
 	&__panel {
-		padding: 1rem;
-		border: 1px solid var(--tabs-border);
-		border-top: 0;
 		line-height: 1.5;
+		padding: 1rem;
+		border: 1px solid var(--color-gray);
+		border-top: 0;
 
 		&[hidden] {
 			display: none;
 		}
 
 		&:focus-visible {
-			outline: 3px solid var(--tabs-focus);
+			outline: 3px solid var(--color-focus);
 			outline-offset: -3px;
 		}
 	}
@@ -115,21 +110,21 @@
 			flex-direction: column;
 			width: 100%;
 			min-width: 0;
-			border: 1px solid var(--tabs-border);
-			background: #fff;
+			background-color: var(--color-white);
+			border: 1px solid var(--color-gray);
 			visibility: visible;
 		}
 
 		.tabs__tab {
 			width: 100%;
-			margin: 0;
-			border-bottom: 1px solid var(--tabs-border);
-			border-left: 3px solid transparent;
 			text-align: left;
+			margin: 0;
+			border-bottom: 1px solid var(--color-gray);
+			border-left: 3px solid transparent;
 
 			&[aria-selected="true"] {
-				border-bottom-color: var(--tabs-border);
-				border-left-color: var(--tabs-active);
+				border-bottom-color: var(--color-gray);
+				border-left-color: var(--color-link);
 			}
 
 			&:last-child {

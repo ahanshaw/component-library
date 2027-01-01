@@ -32,10 +32,7 @@ export function initJumpLinks(root = document) {
 			component.classList.toggle("jumplinks--accordion", overflowing);
 			toggle.hidden = !overflowing;
 
-			if (
-				overflowing &&
-				(wasExpanded || linkList.contains(document.activeElement))
-			) {
+			if (overflowing && (wasExpanded || linkList.contains(document.activeElement))) {
 				component.classList.add("jumplinks--expanded");
 			} else if (!overflowing && document.activeElement === toggle) {
 				links[0].focus();
@@ -59,10 +56,7 @@ export function initJumpLinks(root = document) {
 		});
 
 		component.addEventListener("keydown", (event) => {
-			if (
-				event.key === "Escape" &&
-				component.classList.contains("jumplinks--expanded")
-			) {
+			if (event.key === "Escape" && component.classList.contains("jumplinks--expanded")) {
 				event.preventDefault();
 				setExpanded(false);
 				toggle.focus();
@@ -75,9 +69,7 @@ export function initJumpLinks(root = document) {
 
 				setExpanded(false);
 
-				const target = link.hash
-					? document.getElementById(link.hash.slice(1))
-					: null;
+				const target = link.hash ? document.getElementById(link.hash.slice(1)) : null;
 				if (target) {
 					if (target.tabIndex < 0) target.setAttribute("tabindex", "-1");
 					target.focus({ preventScroll: true });
